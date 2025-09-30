@@ -1,0 +1,23 @@
+# Specify services we want to run
+services:
+# Define options to run API
+  library_api:
+    # Tell to rebuild image when running incase of changes
+    build:
+      # Tell it where to build from
+      context: ./backend
+
+  # We tell it to expose ports
+    ports:
+    # port on local pc : port in container
+      - "3000:3000"
+
+  library_frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    # Specify what we'll wait for before running container
+    depends_on:
+      # wait until backend is up and running
+      - library_api
